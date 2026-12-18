@@ -1,0 +1,135 @@
+{
+  "entities": {
+    "PlayerProfile": {
+      "title": "PlayerProfile",
+      "description": "Persistent player profile and career best stats across 30-minute Kota matches (no PII stored).",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Firebase Auth UID of the player.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "description": "In-game student name shown in lobbies and scoreboards.",
+          "minLength": 2,
+          "maxLength": 24
+        },
+        "matchesPlayed": {
+          "type": "number",
+          "description": "Total completed matches."
+        },
+        "bestRank": {
+          "type": "number",
+          "description": "Best AIR rank achieved (1 = AIR 1, 0 = unranked)."
+        },
+        "bestNotes": {
+          "type": "number",
+          "description": "Highest retained note score in a single match."
+        },
+        "unlockedTitle": {
+          "type": "string",
+          "description": "Cosmetic title earned from match placements.",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when profile was created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when profile was last updated."
+        }
+      },
+      "required": [
+        "uid",
+        "displayName",
+        "matchesPlayed",
+        "bestRank",
+        "bestNotes",
+        "unlockedTitle",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "MatchResult": {
+      "title": "MatchResult",
+      "description": "Immutable session summary saved after a 30-minute match finishes.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Firebase Auth UID of the player.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "matchId": {
+          "type": "string",
+          "description": "Colyseus room / match session identifier.",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "finalRank": {
+          "type": "number",
+          "description": "Final AIR rank in the match."
+        },
+        "retainedNotes": {
+          "type": "number",
+          "description": "Final retained note score."
+        },
+        "noteCount": {
+          "type": "number",
+          "description": "Total physical study notes collected."
+        },
+        "survived": {
+          "type": "boolean",
+          "description": "Whether the student survived until match end."
+        },
+        "durationSeconds": {
+          "type": "number",
+          "description": "Seconds played in the match."
+        },
+        "hostelSpawn": {
+          "type": "string",
+          "description": "Assigned Kota hostel ID for the match.",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "recordedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when match result was recorded."
+        }
+      },
+      "required": [
+        "uid",
+        "matchId",
+        "finalRank",
+        "retainedNotes",
+        "noteCount",
+        "survived",
+        "durationSeconds",
+        "hostelSpawn",
+        "recordedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/player_profiles/{uid}": {
+      "schema": { "$ref": "#/entities/PlayerProfile" },
+      "description": "Per-user persistent profile and career statistics."
+    },
+    "/match_results/{resultId}": {
+      "schema": { "$ref": "#/entities/MatchResult" },
+      "description": "Historical per-match result records owned by the authenticated player."
+    }
+  }
+}

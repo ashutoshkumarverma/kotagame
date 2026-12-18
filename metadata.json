@@ -1,0 +1,6 @@
+{
+  "name": "Kota: Maut Ka Khel",
+  "description": "30-minute browser 3D multiplayer Kota student-life survival and study note collection game.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

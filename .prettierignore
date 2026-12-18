@@ -1,0 +1,4 @@
+dist
+node_modules
+bun.lock
+firebase-applet-config.json

@@ -1,11 +1,35 @@
-<div align="center">
+# Kota: Maut Ka Khel
 
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
+A session-based, third-person 3D multiplayer Kota student-life survival and study note collection game running directly in the browser.
 
-  <h1>Built with AI Studio</h2>
+- **Match Duration:** 30 minutes (server-authoritative)
+- **Player Capacity:** 30–50 concurrent players per match instance
+- **Objective:** Collect and retain the highest valid study-note score to earn **AIR 1** (non-combat, non-stealable)
+- **Tech Stack:** React + TypeScript + Vite + Babylon.js + Node.js + Express + Colyseus + Firebase Auth & Firestore
 
-  <p>The fastest path from prompt to production with Gemini.</p>
+## Monorepo Structure
 
-  <a href="https://aistudio.google.com/apps">Start building</a>
+```text
+kota-maut-ka-khel/
+├── apps/
+│   ├── web/                # React + Vite + Babylon.js browser client
+│   └── game-server/        # Node.js + Express + Colyseus WebSocket server
+├── packages/
+│   ├── game-config/        # Kota districts, hostels, match rules, note rarities
+│   └── shared/             # Shared TypeScript contracts, logger, AppError
+├── assets/                 # 3D models, vehicles, buildings, audio, animations
+├── docs/                   # Architecture, dev guide, environment setup docs
+├── scripts/                # Verification & tooling scripts
+├── server.ts               # Unified Express + Colyseus + Vite entrypoint (port 3000)
+├── firebase-blueprint.json # Firestore data model IR
+└── firestore.rules         # Hardened Firestore security rules
+```
 
-</div>
+## Quick Start
+
+```bash
+npm install
+npm run dev
+```
+
+Open `http://localhost:3000` in your browser. See `DEVELOPMENT_GUIDE.md` and `ENVIRONMENT_SETUP.md` for full local commands and verification steps.
